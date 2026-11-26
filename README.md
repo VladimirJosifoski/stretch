@@ -2,7 +2,7 @@
 
 Built for **Vladimir Techlog · From Problem to Product, episode 01**: one everyday problem, turned into a real app.
 
-**Try it:** https://vladimirjosifoski.github.io/stretch/ · **Watch the episode:** [YouTube link]
+**Try it:** https://vladimirjosifoski.github.io/stretch/ · **Watch the episode:** [[YouTube link]](https://www.youtube.com/watch?v=zqp7pneCcqE)
 
 ![Stretch: 44 days off for 20 days of leave](docs/img/stretch.png)
 
