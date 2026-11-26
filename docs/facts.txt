@@ -1,0 +1,10 @@
+candidates 3398 ms 71
+most-days 44 20 20 Mar – 29 Mar 10/4 | 1 May – 9 May 9/4 | 29 May – 6 Jun 9/4 | 18 Dec – 2 Jan 2028 16/8
+longest 42 20 1 Jan – 4 Jan 4/1 | 5 Mar – 29 Mar 25/15 | 30 Apr – 3 May 4/1 | 25 Dec – 2 Jan 2028 9/3
+short-breaks 38 16 20 Mar – 29 Mar 10/4 | 1 May – 9 May 9/4 | 29 May – 6 Jun 9/4 | 24 Dec – 2 Jan 2028 10/4
+greedy 18 4 1 Jan – 4 Jan 4/1 | 25 Mar – 29 Mar 5/1 | 30 Apr – 3 May 4/1 | 24 Dec – 28 Dec 5/1
+baseline 36
+unlimited 68 20
+ideas 25 Mar – 29 Mar 5/1 | 24 Dec – 28 Dec 5/1 | 1 Jan – 4 Jan 4/1 | 30 Apr – 3 May 4/1 | 28 May – 31 May 4/1
+summer 25 Mar – 29 Mar 5/1 | 29 May – 6 Jun 9/4 | 12 Jun – 20 Jun 9/5 | 14 Aug – 30 Aug 17/10 40
+one [ '25 Mar – 29 Mar 5/1' ]

@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: day numbers are exact across daylight-saving changes
+ok 1 - day numbers are exact across daylight-saving changes
+  ---
+  duration_ms: 1.970732
+  type: 'test'
+  ...
+# Subtest: each day is classified as work, weekend or holiday
+ok 2 - each day is classified as work, weekend or holiday
+  ---
+  duration_ms: 0.408477
+  type: 'test'
+  ...
+# Subtest: two holidays on one date are merged, not double-counted
+ok 3 - two holidays on one date are merged, not double-counted
+  ---
+  duration_ms: 0.259137
+  type: 'test'
+  ...
+# Subtest: holidays from another year are ignored
+ok 4 - holidays from another year are ignored
+  ---
+  duration_ms: 0.138279
+  type: 'test'
+  ...
+# Subtest: a Thursday holiday plus one day of leave on Friday gives a four-day weekend
+ok 5 - a Thursday holiday plus one day of leave on Friday gives a four-day weekend
+  ---
+  duration_ms: 3.789753
+  type: 'test'
+  ...
+# Subtest: breaks are maximal: leave next to a weekend always includes the whole weekend
+ok 6 - breaks are maximal: leave next to a weekend always includes the whole weekend
+  ---
+  duration_ms: 1.053926
+  type: 'test'
+  ...
+# Subtest: a holiday on a weekend creates no extra day off
+ok 7 - a holiday on a weekend creates no extra day off
+  ---
+  duration_ms: 0.767952
+  type: 'test'
+  ...
+# Subtest: several holidays close together are bridged
+ok 8 - several holidays close together are bridged
+  ---
+  duration_ms: 1.156939
+  type: 'test'
+  ...
+# Subtest: a year with no public holidays still finds long weekends
+ok 9 - a year with no public holidays still finds long weekends
+  ---
+  duration_ms: 36.741666
+  type: 'test'
+  ...
+# Subtest: a Sunday–Thursday working week treats Friday and Saturday as the weekend
+ok 10 - a Sunday–Thursday working week treats Friday and Saturday as the weekend
+  ---
+  duration_ms: 0.68293
+  type: 'test'
+  ...
+# Subtest: a four-day week makes a single day of leave worth four days
+ok 11 - a four-day week makes a single day of leave worth four days
+  ---
+  duration_ms: 29.998456
+  type: 'test'
+  ...
+# Subtest: breaks can run past 31 December, but leave is only booked inside the year
+ok 12 - breaks can run past 31 December, but leave is only booked inside the year
+  ---
+  duration_ms: 4.118204
+  type: 'test'
+  ...
+# Subtest: breaks can start before 1 January
+ok 13 - breaks can start before 1 January
+  ---
+  duration_ms: 0.384056
+  type: 'test'
+  ...
+# Subtest: the suggestion list never shows two overlapping breaks
+ok 14 - the suggestion list never shows two overlapping breaks
+  ---
+  duration_ms: 613.720246
+  type: 'test'
+  ...
+# Subtest: every plan, for every country and objective, respects balance, trips and overlap
+ok 15 - every plan, for every country and objective, respects balance, trips and overlap
+  ---
+  duration_ms: 2881.70302
+  type: 'test'
+  ...
+# Subtest: with one leave day left, the plan is the single best break
+ok 16 - with one leave day left, the plan is the single best break
+  ---
+  duration_ms: 1.189825
+  type: 'test'
+  ...
+# Subtest: with no leave, there is no plan
+ok 17 - with no leave, there is no plan
+  ---
+  duration_ms: 0.214001
+  type: 'test'
+  ...
+# Subtest: the dynamic programme matches brute force on small random cases
+ok 18 - the dynamic programme matches brute force on small random cases
+  ---
+  duration_ms: 28.178761
+  type: 'test'
+  ...
+# Subtest: the optimised plan is never worse than picking the most efficient breaks greedily
+ok 19 - the optimised plan is never worse than picking the most efficient breaks greedily
+  ---
+  duration_ms: 187.00888
+  type: 'test'
+  ...
+# Subtest: preferred months pull the plan towards them
+ok 20 - preferred months pull the plan towards them
+  ---
+  duration_ms: 29.829407
+  type: 'test'
+  ...
+# Subtest: short-break suggestions never need more than four days of leave
+ok 21 - short-break suggestions never need more than four days of leave
+  ---
+  duration_ms: 15.928707
+  type: 'test'
+  ...
+# Subtest: the 'without a plan' baseline books plain weeks: five days of leave give nine days off
+ok 22 - the 'without a plan' baseline books plain weeks: five days of leave give nine days off
+  ---
+  duration_ms: 0.815585
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4066.94082

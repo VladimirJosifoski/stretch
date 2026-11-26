@@ -1,0 +1,13 @@
+import { analyse, baselineDaysOff, formatRange, type Preferences } from "../src/engine/index";
+import { COUNTRIES } from "../src/data/holidays2027";
+const gb = COUNTRIES.find(c=>c.code==="GB")!.holidays.map(([date,name])=>({date,name,source:"bundled" as const}));
+const p: Preferences = { year:2027, leaveBalance:20, workingWeekdays:[1,2,3,4,5], holidays: gb, preferredMonths:[], maxBreaks:4, objective:"most-days"};
+const t0=performance.now(); const a=analyse(p); const ms=performance.now()-t0;
+console.log("candidates", a.all.length, "ms", ms.toFixed(0));
+for (const k of ["most-days","longest","short-breaks"] as const) console.log(k, a.plans[k].totalDaysOff, a.plans[k].leaveUsed, a.plans[k].breaks.map(b=>`${formatRange(b.start,b.end,2027)} ${b.totalDays}/${b.leaveDays}`).join(" | "));
+console.log("greedy", a.greedy.totalDaysOff, a.greedy.leaveUsed, a.greedy.breaks.map(b=>`${formatRange(b.start,b.end,2027)} ${b.totalDays}/${b.leaveDays}`).join(" | "));
+console.log("baseline", baselineDaysOff([1,2,3,4,5],20,4));
+const unl = analyse({...p, maxBreaks: 99}); console.log("unlimited", unl.plan.totalDaysOff, unl.plan.breaks.length);
+console.log("ideas", a.suggestions.slice(0,5).map(b=>`${formatRange(b.start,b.end,2027)} ${b.totalDays}/${b.leaveDays}`).join(" | "));
+const summer = analyse({...p, preferredMonths:[5,6,7]}); console.log("summer", summer.plan.breaks.map(b=>`${formatRange(b.start,b.end,2027)} ${b.totalDays}/${b.leaveDays}`).join(" | "), summer.plan.totalDaysOff);
+const one = analyse({...p, leaveBalance:1}); console.log("one", one.plan.breaks.map(b=>`${formatRange(b.start,b.end,2027)} ${b.totalDays}/${b.leaveDays}`));

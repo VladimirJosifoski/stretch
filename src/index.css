@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans-Variable.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #faf6ef;
+  --color-paper-2: #f3ecdf;
+  --color-ink: #1d1a16;
+  --color-ink-2: #5d564c;
+  --color-ink-3: #948a7b;
+  --color-line: #e3d9c8;
+
+  /* the four kinds of day — used everywhere, always in this meaning */
+  --color-leave: #ef5f37;
+  --color-leave-soft: #fde3d9;
+  --color-holiday: #17877c;
+  --color-holiday-soft: #d5ede9;
+  --color-weekend: #e9dcc3;
+  --color-weekend-ink: #8a7652;
+  --color-work: #ffffff;
+
+  --color-sun: #f4b63f;
+
+  --animate-rise: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 360ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--color-sun); }
+  button, [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+/* A faint paper grain so the page doesn't feel like a flat screen. */
+.grain {
+  background-image: radial-gradient(rgba(29, 26, 22, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Ticket perforation used on break cards: the one travel detail that also separates dates from numbers. */
+.perforation {
+  background-image: radial-gradient(circle, var(--color-line) 1.5px, transparent 1.6px);
+  background-size: 1px 9px;
+  background-repeat: repeat-y;
+  width: 1px;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
